@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Project Alpha",
+    "description": "Web application for task management.",
+    "language": "JavaScript",
+    "dev": 1
+  },
+  {
+    "id": 2,
+    "name": "Project Beta",
+    "description": "Mobile app for restaurant reservations.",
+    "language": "Dart",
+    "dev": 1
+  },
+  {
+    "id": 3,
+    "name": "Project Gamma",
+    "description": "APIs for e-commerce platform.",
+    "language": "Python",
+    "dev": 2
+  },
+  {
+    "id": 4,
+    "name": "Project Delta",
+    "description": "Data analysis tool for sales reports.",
+    "language": "R",
+    "dev": 2
+  },
+  {
+    "id": 5,
+    "name": "Project Epsilon",
+    "description": "User feedback management system.",
+    "language": "PHP",
+    "dev": 3
+  }
+]

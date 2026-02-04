@@ -1,0 +1,26 @@
+{
+  "name": "bullmq",
+  "version": "1.0.0",
+  "description": "",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "app.ts",
+  "scripts": {
+    "dev": "npx tsx --watch src/app.ts"
+  },
+  "dependencies": {
+    "@types/node-notifier": "^8.0.5",
+    "bullmq": "^5.66.6",
+    "express": "^5.2.1",
+    "ioredis": "^5.9.2",
+    "node-notifier": "^10.0.1",
+    "nodemailer": "^7.0.12"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/ioredis": "^4.28.10",
+    "@types/node": "^25.0.10",
+    "@types/nodemailer": "^7.0.5"
+  }
+}

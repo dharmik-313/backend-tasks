@@ -1,0 +1,535 @@
+openapi: 3.0.4
+info:
+  title: Blog API
+  description: |-
+    This is a simple blog api
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0.html
+  version: 1.0.0
+tags:
+  - name: blogs
+    description: Operations about blogs
+  - name: users
+    description: Operations about user
+
+paths:
+  /blogs:
+    post:
+      tags:
+        - blogs
+      summary: New blog.
+      description: Create a new blog.
+      operationId: createBlog
+      requestBody:
+        $ref: "#/components/requestBodies/Blog"
+        required: true
+      responses:
+        "201":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Blog"
+        "422":
+          description: Data validation error
+        "500":
+          description: Server error
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+        - petstore_auth:
+            - write:pets
+            - read:pets
+    get:
+      tags:
+        - blogs
+      summary: Get all blogs.
+      description: Get all blogs from database.
+      operationId: getBlogs
+      parameters:
+        - in: query
+          name: limit
+          schema:
+            type: integer
+          description: Limit number of blogs per request
+        - in: query
+          name: offset
+          schema:
+            type: integer
+          description: Number of blogs to skip before starting to retrive
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Blog"
+        "500":
+          description: Server error
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /blogs/{id}:
+    get:
+      tags:
+        - blogs
+      summary: Find blog by ID.
+      description: Returns a single blog.
+      operationId: getBlogById
+      parameters:
+        - name: id
+          in: path
+          description: ID of blog to return
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogWithComments"
+        "404":
+          description: Blog not found
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    put:
+      tags:
+        - blogs
+      summary: Updates a blog in the database with form data.
+      description: Updates a blog resource based on the form data.
+      operationId: updateBlog
+      parameters:
+        - name: id
+          in: path
+          description: ID of blog that needs to be updated
+          required: true
+          schema:
+            type: integer
+            format: int64
+      requestBody:
+        description: Updated data of the blog
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  example: "Blog title here"
+                content:
+                  type: string
+                  example: "Blog content here"
+        required: true
+      responses:
+        "200":
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Blog"
+        "400":
+          description: Invalid input
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    delete:
+      tags:
+        - blogs
+      summary: Deletes a blog.
+      description: Delete a blog.
+      operationId: deleteBlog
+      parameters:
+        - name: id
+          in: path
+          description: Blog id to delete
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Blog deleted
+        "400":
+          description: Invalid pet value
+        "404":
+          description: Blog not found
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /blogs/{id}/comments:
+    post:
+      tags:
+        - blogs
+      description: Create a new comment on blog
+      summary: Create a new comment on blog
+      operationId: createComment
+      requestBody:
+        $ref: "#/components/requestBodies/Comment"
+        required: true
+      parameters:
+        - name: id
+          in: path
+          description: ID of blog to comment on
+          required: true
+          schema:
+            type: integer
+      responses:
+        201:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Comment"
+        400:
+          description: Invalid input
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+    get:
+      tags:
+        - blogs
+      description: Get all comments of given blog id
+      summary: Get all comments of given blog id
+      parameters:
+        - name: id
+          in: path
+          description: ID of blog to get comments of
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Comment"
+        400:
+          description: Invalid input
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /blogs/{id}/likes:
+    post:
+      tags:
+        - blogs
+      description: Add a like to the given blog id
+      summary: Add a like to the given blog id
+      parameters:
+        - name: id
+          in: path
+          description: ID of blog to like
+          required: true
+          schema:
+            type: integer
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Blog"
+        404:
+          description: Blog with given id not found
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+  /register:
+    post:
+      tags:
+        - users
+      summary: Create user.
+      description: Create a new account.
+      operationId: createUser
+      requestBody:
+        $ref: "#/components/requestBodies/UserRegister"
+      responses:
+        201:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid Input
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /login:
+    post:
+      tags:
+        - users
+      summary: Log in to the system
+      description: Logs user into the system
+      requestBody:
+        $ref: "#/components/requestBodies/UserLogin"
+      responses:
+        200:
+          description: Successful operation
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        400:
+          description: Invalid email or password
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /forgot-password:
+    post:
+      tags:
+        - users
+      description: Allows user to get link to create new password
+      summary: Allows user to get link to create new password
+      requestBody:
+        description: Email of the account to reset password of
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: email
+                  example: "example@google.com"
+      responses:
+        200:
+          description: Email with secret token received
+        "400":
+          description: Invalid input
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+  /reset-password:
+    post:
+      tags:
+        - users
+      description: Allows to set new password
+      summary: Allows to set new password
+      requestBody:
+        description: Details necessary for resetting password
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                password:
+                  type: string
+                user_id:
+                  type: number
+                token:
+                  type: string
+      responses:
+        200:
+          description: Password updated successfully
+        "400":
+          description: Invalid input
+        default:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+
+components:
+  schemas:
+    Blog:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+          example: 10
+        title:
+          type: string
+          example: "Blog title"
+        content:
+          type: string
+          example: "Content of the blog"
+        created_at:
+          type: string
+          format: timestamp
+        user_id:
+          type: string
+          format: int64
+          example: 2
+    BlogWithComments:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 10
+        title:
+          type: string
+          example: "Blog title"
+        content:
+          type: string
+          example: "Content of the blog"
+        created_at:
+          type: string
+          format: timestamp
+        user_id:
+          type: string
+          example: 2
+        like_count:
+          type: number
+          example: 100
+        comments:
+          type: array
+          items:
+            $ref: "#/components/schemas/Comment"
+    Comment:
+      type: object
+      properties:
+        id:
+          type: number
+          example: 12
+        user_id:
+          type: number
+          example: 2
+        blog_id:
+          type: number
+          example: 12
+        content:
+          type: string
+          example: "Well written"
+        created_at:
+          type: timestamp
+          example: "2025-01-06 15:17:24.792614"
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 2
+        username:
+          type: string
+          example: "John"
+        email:
+          type: email
+          example: "example@google.com"
+        role:
+          type: string
+          default: user
+          enum:
+            - admin
+            - editor
+            - user
+    ApiResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        data:
+          type: object
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+  requestBodies:
+    Blog:
+      description: Blog object that needs to be added
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              title:
+                type: string
+                example: "Blog title here"
+              content:
+                type: string
+                example: "Blog content here"
+              user_id:
+                type: integer
+                example: 10
+    Comment:
+      description: Comment object that needs to be added
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              content:
+                type: string
+                example: "Well written"
+    UserRegister:
+      description: Details of user to register
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              username:
+                type: string
+                example: "John"
+              email:
+                type: email
+                example: "example@google.com"
+              password:
+                type: string
+                example: "12345678"
+              role:
+                type: string
+                default: user
+                enum:
+                  - admin
+                  - editor
+                  - user
+    UserLogin:
+      description: Login details
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              email:
+                type: email
+                example: "example@google.com"
+              password:
+                type: string
+                example: "12345678"

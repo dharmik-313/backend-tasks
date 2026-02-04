@@ -1,0 +1,244 @@
+* {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+:root {
+  --font-sm-size: 12px;
+  --font-min-size: 14px;
+  --font-max-size: 16px;
+  --green-color: #088178;
+  --gray-color: #637381;
+  --black-color: #1c252e;
+}
+::selection {
+  background: var(--green-color);
+  color: #fff;
+}
+body {
+  font-family:
+    "Public Sans Variable",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif,
+    "Apple Color Emoji",
+    "Segoe UI Emoji",
+    "Segoe UI Symbol";
+}
+
+.captcha-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+.signup-container {
+  /*margin: 3rem auto;*/
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100dvh;
+}
+.wrapper {
+  padding: 35px 24px;
+  width: 100%;
+  border-radius: 16px;
+  background-color: #fff;
+  max-width: 420px;
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+.signup-title {
+  font-size: 2em;
+  color: var(--black-color);
+  font-weight: 700;
+  line-height: 2.5;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.login-page {
+  font-size: var(--font-min-size);
+  color: var(--gray-color);
+  font-weight: 400;
+  text-align: center;
+  margin-bottom: 40px;
+}
+.login-page a,
+.seller-signup a {
+  font-size: var(--font-min-size);
+  color: #00a76f;
+  font-weight: 600;
+  text-decoration: none;
+}
+.login-page a:hover,
+.seller-signup a:hover {
+  text-decoration: underline;
+}
+input {
+  width: 100%;
+  height: 54px;
+  outline: none;
+  background: none;
+  padding: 16.5px 14px;
+  border: 1px solid #e9ecee;
+  border-radius: 8px;
+  color: var(--black-color);
+  font-size: 15px;
+  transition: 0.3s ease-out;
+}
+.row input {
+  width: 178px;
+}
+.firstname {
+  margin-right: 5px;
+}
+.lastname {
+  margin-left: 5px;
+}
+::placeholder {
+  color: #919eab;
+  font-size: 14px;
+}
+input:hover,
+input:focus {
+  border-color: var(--black-color);
+}
+label {
+  color: var(--gray-color);
+  font-size: var(--font-min-size);
+  position: absolute;
+  background-color: #fff;
+  padding: 0rem 0.4rem;
+  font-weight: 500;
+  transform: translate(16px, -12px);
+}
+.sub-container {
+  position: relative;
+  line-height: 1.5;
+  margin-bottom: 32px;
+}
+.row {
+  display: block;
+}
+.inline-block {
+  display: inline-block;
+}
+
+.tc-input {
+  display: none;
+}
+
+.submit-button {
+  width: 100%;
+  height: 48px;
+  background-color: var(--black-color);
+  color: #fff;
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: 0.2s ease-out;
+}
+.submit-button:hover {
+  background-color: #36424e;
+}
+
+/*  Login css  */
+
+.login-margin {
+  margin-bottom: 22px;
+}
+.forgot-password {
+  text-align: end;
+  margin-bottom: 5px;
+}
+.forgot-password a {
+  text-decoration: none;
+  color: var(--black-color);
+  font-size: var(--font-min-size);
+}
+.forgot-password a:hover {
+  text-decoration: underline;
+}
+.login-password {
+  top: 40px;
+}
+.message {
+  position: absolute;
+  font-size: var(--font-sm-size);
+  color: red;
+  margin-left: 8px;
+  margin-top: 1px;
+}
+input.invalid {
+  border-color: red;
+}
+input.valid {
+  border-color: #22bb33;
+}
+
+.alert {
+  position: fixed;
+  font-size: 14px;
+  bottom: 78%;
+  background-image: linear-gradient(to right, #ffcaca, #fdf0f0);
+  color: #991b1b;
+  padding: 15px;
+  border-radius: 5px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+
+  transition:
+    opacity 0.5s ease-out,
+    transform 0.5s ease-out;
+}
+
+.hidden {
+  opacity: 0;
+  transform: translate(49px, -23px) scale(0);
+}
+.visible {
+  opacity: 1;
+  transform: translate(49px, -43px) scale(1);
+  transform-origin: bottom;
+}
+.alert svg {
+  width: 20px;
+  transform: translateY(4.5px);
+  margin-right: 4px;
+  cursor: pointer;
+}
+#success-alert-close {
+  transform: translateY(5.5px);
+}
+
+@media (max-width: 768px) {
+  .inline-block,
+  .row input {
+    width: 100%;
+  }
+  .firstname {
+    margin-right: 0px;
+  }
+  .lastname {
+    margin-left: 0px;
+  }
+}
+
+@media (max-width: 375px) {
+  .signup-container {
+    padding: 24px 10px 80px;
+  }
+  .wrapper {
+    padding: 30px 12px;
+  }
+}

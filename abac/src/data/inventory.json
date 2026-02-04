@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "type": "Laptop",
+    "brand": "Dell",
+    "model": "XPS 15",
+    "quantity": 5
+  },
+  {
+    "id": 2,
+    "type": "Desktop",
+    "brand": "HP",
+    "model": "Pavilion 590",
+    "quantity": 5
+  },
+  {
+    "id": 3,
+    "type": "Printer",
+    "brand": "Canon",
+    "model": "PIXMA G6020",
+    "quantity": 5
+  },
+  {
+    "id": 4,
+    "type": "Monitor",
+    "brand": "LG",
+    "model": "27UK850-W",
+    "quantity": 5
+  },
+  {
+    "id": 5,
+    "type": "Router",
+    "brand": "Netgear",
+    "model": "Nighthawk AX12",
+    "quantity": 5
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "email": "111@gmail.com",
+    "password": "111",
+    "role": "admin",
+    "dept": "it"
+  },
+  {
+    "id": 2,
+    "email": "222@gmail.com",
+    "password": "222",
+    "role": "manager",
+    "dept": "it"
+  },
+  {
+    "id": 3,
+    "email": "333@gmail.com",
+    "password": "333",
+    "role": "intern",
+    "dept": "it"
+  },
+  {
+    "id": 4,
+    "email": "444@gmail.com",
+    "password": "444",
+    "role": "intern",
+    "dept": "hardware"
+  },
+  {
+    "id": 5,
+    "email": "555@gmail.com",
+    "password": "555",
+    "role": "manager",
+    "dept": "hardware"
+  }
+]

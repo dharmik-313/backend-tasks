@@ -1,0 +1,2256 @@
+{
+  "info": {
+    "_postman_id": "6c7dd077-39b3-4e9c-b858-1e643bbf39b1",
+    "name": "blog-api",
+    "description": "Blog CRUD API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "51630678",
+    "_collection_link": "https://go.postman.co/collection/51630678-6c7dd077-39b3-4e9c-b858-1e643bbf39b1?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "forgot-password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/forgot-password",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "forgot-password"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"dev@gmail.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/forgot-password",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "forgot-password"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 03:48:24 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768880906"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "75"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"4b-Z7BNPkuOTuMEHRJepphfjEjwgAI\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"Email has been sent if the email is registerd.\"\n}"
+            },
+            {
+              "name": "400 - Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/forgot-password",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "forgot-password"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 04:28:14 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768883296"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "64"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"40-iCw9QkfVjPSS80B/mJPG/C3apYQ\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"message\": \"Data validation failed\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsInVzZXIiOnsicm9sZSI6ImFkbWluIn0sImlhdCI6MTc2ODI4NTUwNCwiZXhwIjoxNzY4ODkwMzA0fQ.ipVxFk3WWcRlVYqR-ZBG23qBle5sabxTn_TSIH6FKXc",
+                "type": "default",
+                "disabled": true
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ddd@gmail.com\",\n  \"password\": \"1234678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/login",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsInVzZXIiOnsicm9sZSI6ImFkbWluIn0sImlhdCI6MTc2ODI4NTUwNCwiZXhwIjoxNzY4ODkwMzA0fQ.ipVxFk3WWcRlVYqR-ZBG23qBle5sabxTn_TSIH6FKXc",
+                    "type": "default",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"ddd@gmail.com\",\n  \"password\": \"12345678\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 03:49:57 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768880999"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "398"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"18e-uuFcH2I350eNA7aKLT4zSIgdjvY\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": 6,\n            \"username\": \"ddd\",\n            \"email\": \"ddd@gmail.com\",\n            \"password_hash\": \"$2b$10$P7wKhIoq5QN7SntcRFjKieMqyuf4v40c0aL2ylM5Ap0KY/h61E1re\",\n            \"role\": \"admin\",\n            \"created_at\": \"2026-01-13T06:25:04.205Z\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsInVzZXIiOnsicm9sZSI6ImFkbWluIn0sImlhdCI6MTc2ODg4MDk5NywiZXhwIjoxNzY5NDg1Nzk3fQ.5NPvKYKUL457HegQx2ZqL3LQYM6FY4RrfNpscYxApoM\"\n    }\n}"
+            },
+            {
+              "name": "400 - Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsInVzZXIiOnsicm9sZSI6ImFkbWluIn0sImlhdCI6MTc2ODI4NTUwNCwiZXhwIjoxNzY4ODkwMzA0fQ.ipVxFk3WWcRlVYqR-ZBG23qBle5sabxTn_TSIH6FKXc",
+                    "type": "default",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"ddd@gmail.com\"\n  \n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 04:28:55 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768883337"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "64"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"40-iCw9QkfVjPSS80B/mJPG/C3apYQ\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"message\": \"Data validation failed\",\n    \"data\": null\n}"
+            },
+            {
+              "name": "400 - Invalid Credentials",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjYsInVzZXIiOnsicm9sZSI6ImFkbWluIn0sImlhdCI6MTc2ODI4NTUwNCwiZXhwIjoxNzY4ODkwMzA0fQ.ipVxFk3WWcRlVYqR-ZBG23qBle5sabxTn_TSIH6FKXc",
+                    "type": "default",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"ddd@gmail.com\",\n  \"password\": \"1234678\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/login",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 04:30:28 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768883430"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "67"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"43-NGL2NjRJoKxA/vekMK3e/6b2LLE\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"message\": \"Invalid email or password\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "register",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"fff\",\n  \"email\": \"fff@gmail.com\",\n  \"password\": \"12345678\",\n  \"role\": \"admin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/register",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "201 - Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"fff\",\n  \"email\": \"fff@gmail.com\",\n  \"password\": \"12345678\",\n  \"role\": \"admin\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/register",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 03:55:26 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768881328"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "281"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"119-N2Dak8GYZLSLTx5N2cOLYgPtNR8\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"data\": {\n        \"user\": {\n            \"id\": 11,\n            \"username\": \"fff\",\n            \"email\": \"fff@gmail.com\",\n            \"role\": \"admin\"\n        },\n        \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOjExLCJ1c2VyIjp7InJvbGUiOiJhZG1pbiJ9LCJpYXQiOjE3Njg4ODEzMjYsImV4cCI6MTc2OTQ4NjEyNn0.JkPmdekqdwRfDX0kn_fczdAdvqyZTZgIsHul8jqqVEw\"\n    }\n}"
+            },
+            {
+              "name": "400 - Validation Error",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"fff\",\n  \"email\": \"fff@gmail.com\",\n  \"password\": \"12345678\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/register",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 04:29:54 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768883396"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "64"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"40-iCw9QkfVjPSS80B/mJPG/C3apYQ\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"message\": \"Data validation failed\",\n    \"data\": null\n}"
+            }
+          ]
+        },
+        {
+          "name": "reset-password",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"caf105b4f40ce6ef4ae1e771fb2b28d156e4bd0633208c558de21caf9de8a41e\",\n  \"user_id\": 11,\n  \"password\": \"098765432\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseURL}}/auth/reset-password",
+              "host": [
+                "{{baseURL}}"
+              ],
+              "path": [
+                "auth",
+                "reset-password"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "400 - Invalid Token",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"5961d25446c41a4b96d714d4245377574b921966f43043782b26a9d373bc3b5f\",\n  \"user_id\": 1,\n  \"password\": \"098765432\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/reset-password",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "reset-password"
+                  ]
+                }
+              },
+              "status": "Bad Request",
+              "code": 400,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 03:55:41 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768881343"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "55"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"37-1K2C5e/oCorYv6qARtvSLOXtXXM\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": false,\n    \"message\": \"Invalid Token\",\n    \"data\": null\n}"
+            },
+            {
+              "name": "200 - OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"caf105b4f40ce6ef4ae1e771fb2b28d156e4bd0633208c558de21caf9de8a41e\",\n  \"user_id\": 11,\n  \"password\": \"098765432\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/auth/reset-password",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "reset-password"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "X-Powered-By",
+                  "value": "Express"
+                },
+                {
+                  "key": "X-RateLimit-Limit",
+                  "value": "1"
+                },
+                {
+                  "key": "X-RateLimit-Remaining",
+                  "value": "0"
+                },
+                {
+                  "key": "Date",
+                  "value": "Tue, 20 Jan 2026 03:59:01 GMT"
+                },
+                {
+                  "key": "X-RateLimit-Reset",
+                  "value": "1768881543"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json; charset=utf-8"
+                },
+                {
+                  "key": "Content-Length",
+                  "value": "57"
+                },
+                {
+                  "key": "ETag",
+                  "value": "W/\"39-q7RAmUHr2sOIzJ2mvpaGI1FG1Uw\""
+                },
+                {
+                  "key": "Connection",
+                  "value": "keep-alive"
+                },
+                {
+                  "key": "Keep-Alive",
+                  "value": "timeout=5"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"Password update successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "blogs",
+      "item": [
+        {
+          "name": "v1",
+          "item": [
+            {
+              "name": "comments",
+              "item": [
+                {
+                  "name": "create",
+                  "request": {
+                    "auth": {
+                      "type": "bearer",
+                      "bearer": [
+                        {
+                          "key": "token",
+                          "value": "{{token}}",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"content\": \"great read\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/11/comments",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "11",
+                        "comments"
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "201 - Created",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}",
+                            "type": "text",
+                            "disabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"content\": \"great read\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseURL}}/v1/blogs/1/comments",
+                          "host": [
+                            "{{baseURL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "blogs",
+                            "1",
+                            "comments"
+                          ]
+                        }
+                      },
+                      "status": "Created",
+                      "code": 201,
+                      "_postman_previewlanguage": null,
+                      "header": [
+                        {
+                          "key": "X-Powered-By",
+                          "value": "Express"
+                        },
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json; charset=utf-8"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "119"
+                        },
+                        {
+                          "key": "ETag",
+                          "value": "W/\"77-vSztpo2Xe3rCrZiYZt3yWhmVq1s\""
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Tue, 20 Jan 2026 04:15:54 GMT"
+                        },
+                        {
+                          "key": "Connection",
+                          "value": "keep-alive"
+                        },
+                        {
+                          "key": "Keep-Alive",
+                          "value": "timeout=5"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 2,\n        \"user_id\": 6,\n        \"blog_id\": 1,\n        \"content\": \"great read\",\n        \"created_at\": \"2026-01-20T04:15:54.524Z\"\n    }\n}"
+                    },
+                    {
+                      "name": "500 - Error",
+                      "originalRequest": {
+                        "method": "POST",
+                        "header": [
+                          {
+                            "key": "Authorization",
+                            "value": "Bearer {{token}}",
+                            "type": "text",
+                            "disabled": true
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"content\": \"great read\"\n}",
+                          "options": {
+                            "raw": {
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseURL}}/v1/blogs/11/comments",
+                          "host": [
+                            "{{baseURL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "blogs",
+                            "11",
+                            "comments"
+                          ]
+                        }
+                      },
+                      "status": "Internal Server Error",
+                      "code": 500,
+                      "_postman_previewlanguage": null,
+                      "header": [
+                        {
+                          "key": "X-Powered-By",
+                          "value": "Express"
+                        },
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json; charset=utf-8"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "138"
+                        },
+                        {
+                          "key": "ETag",
+                          "value": "W/\"8a-xrqBxLP0xYR0Auj+HiST48PO5Dg\""
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Tue, 20 Jan 2026 04:16:07 GMT"
+                        },
+                        {
+                          "key": "Connection",
+                          "value": "keep-alive"
+                        },
+                        {
+                          "key": "Keep-Alive",
+                          "value": "timeout=5"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"success\": false,\n    \"message\": \"insert or update on table \\\"comments\\\" violates foreign key constraint \\\"comments_blog_id_fkey\\\"\",\n    \"data\": null\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "get-all",
+                  "request": {
+                    "auth": {
+                      "type": "noauth"
+                    },
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/101/comments?limit=10&offset=0",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "101",
+                        "comments"
+                      ],
+                      "query": [
+                        {
+                          "key": "limit",
+                          "value": "10",
+                          "description": "Limit number of results"
+                        },
+                        {
+                          "key": "offset",
+                          "value": "0",
+                          "description": "Number of comments to skip before fetching"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "200 - OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                          "raw": "{{baseURL}}/v1/blogs/1/comments",
+                          "host": [
+                            "{{baseURL}}"
+                          ],
+                          "path": [
+                            "v1",
+                            "blogs",
+                            "1",
+                            "comments"
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": null,
+                      "header": [
+                        {
+                          "key": "X-Powered-By",
+                          "value": "Express"
+                        },
+                        {
+                          "key": "Content-Type",
+                          "value": "application/json; charset=utf-8"
+                        },
+                        {
+                          "key": "Content-Length",
+                          "value": "217"
+                        },
+                        {
+                          "key": "ETag",
+                          "value": "W/\"d9-o5Yy7MKNJYLWsSGYCoo+pZWjCfE\""
+                        },
+                        {
+                          "key": "Date",
+                          "value": "Tue, 20 Jan 2026 04:16:25 GMT"
+                        },
+                        {
+                          "key": "Connection",
+                          "value": "keep-alive"
+                        },
+                        {
+                          "key": "Keep-Alive",
+                          "value": "timeout=5"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"user_id\": 1,\n            \"blog_id\": 1,\n            \"content\": \"great read\",\n            \"created_at\": \"2026-01-08T07:50:58.319Z\"\n        },\n        {\n            \"id\": 2,\n            \"user_id\": 6,\n            \"blog_id\": 1,\n            \"content\": \"great read\",\n            \"created_at\": \"2026-01-20T04:15:54.524Z\"\n        }\n    ]\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"the second blog\",\n  \"content\": \"content for the blog\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/v1/blogs",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blogs"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "201 - Created",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"the second blog\",\n  \"content\": \"hello world\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "9"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 03:59:46 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881647"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "134"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"86-ZLBOXRa46BE1IFruNeBZt8NvghI\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"title\": \"the second blog\",\n        \"content\": \"hello world\",\n        \"user_id\": 6,\n        \"created_at\": \"2026-01-20T03:59:46.511Z\"\n    }\n}"
+                },
+                {
+                  "name": "400 - Validation Error",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"the second blog\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs"
+                      ]
+                    }
+                  },
+                  "status": "Bad Request",
+                  "code": 400,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "8"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:00:26 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881647"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "64"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"40-iCw9QkfVjPSS80B/mJPG/C3apYQ\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": false,\n    \"message\": \"Data validation failed\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "delete-blog",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseURL}}/v1/blogs/9",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blogs",
+                    "9"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200 - OK",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/5",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "5"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "9"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:02:23 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881804"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "134"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"86-ZLBOXRa46BE1IFruNeBZt8NvghI\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 5,\n        \"title\": \"the second blog\",\n        \"content\": \"hello world\",\n        \"user_id\": 6,\n        \"created_at\": \"2026-01-20T03:59:46.511Z\"\n    }\n}"
+                },
+                {
+                  "name": "404 - Not Found",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/9",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "9"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "8"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:02:49 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881804"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "56"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"38-z7Vt5VLNZiTPF6znw3nswsegULM\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": false,\n    \"message\": \"Blog not found\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "get-all-blogs",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/v1/blogs?limit=10&offset=0",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blogs"
+                  ],
+                  "query": [
+                    {
+                      "key": "limit",
+                      "value": "10",
+                      "description": "Limit number of results"
+                    },
+                    {
+                      "key": "offset",
+                      "value": "0",
+                      "description": "Number of blogs to skip before fetching"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200 - OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "7"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:03:02 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881804"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "367"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"16f-glQqftWM9cRfVV1LUMlxwWMzkk8\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": true,\n    \"data\": [\n        {\n            \"id\": 1,\n            \"title\": \"the first blog\",\n            \"content\": \"hello world\",\n            \"user_id\": 1,\n            \"created_at\": \"2026-01-08T07:49:45.098Z\"\n        },\n        {\n            \"id\": 2,\n            \"title\": \"the second blog\",\n            \"content\": \"hello world\",\n            \"user_id\": 2,\n            \"created_at\": \"2026-01-08T08:00:08.453Z\"\n        },\n        {\n            \"id\": 4,\n            \"title\": \"File upload blog\",\n            \"content\": \"this blog has photos\",\n            \"user_id\": 5,\n            \"created_at\": \"2026-01-10T07:04:55.247Z\"\n        }\n    ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "get-blog",
+              "request": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseURL}}/v1/blogs/11",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blogs",
+                    "11"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200 - OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/1",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "1"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "6"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:03:21 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881804"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "165"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"a5-ARJIUx1gfvVEapyVM5gV9Wvy6Go\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 1,\n        \"title\": \"the first blog\",\n        \"content\": \"hello world\",\n        \"userId\": 1,\n        \"like_count\": \"1\",\n        \"comments\": [\n            {\n                \"id\": 1,\n                \"userId\": 1,\n                \"content\": \"great read\"\n            }\n        ]\n    }\n}"
+                },
+                {
+                  "name": "404 - Not Found",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/11",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "11"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "9"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:03:28 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881869"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "56"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"38-z7Vt5VLNZiTPF6znw3nswsegULM\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": false,\n    \"message\": \"Blog not found\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "like",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseURL}}/v1/blogs/151/likes",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blogs",
+                    "151",
+                    "likes"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "201 - Created",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/1/likes",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "1",
+                        "likes"
+                      ]
+                    }
+                  },
+                  "status": "Created",
+                  "code": 201,
+                  "_postman_previewlanguage": "",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "8"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:03:48 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768881869"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "96"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"60-5yiiFqRSlsTNJTLRxZSCrs4AY7g\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 2,\n        \"user_id\": 6,\n        \"blog_id\": 1,\n        \"created_at\": \"2026-01-20T04:03:48.928Z\"\n    }\n}"
+                },
+                {
+                  "name": "500 - Error",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/151/likes",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "151",
+                        "likes"
+                      ]
+                    }
+                  },
+                  "status": "Internal Server Error",
+                  "code": 500,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "9"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:08:51 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768882192"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "132"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"84-cfzHv//fNfm870wkB3t3FT227Fo\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": false,\n    \"message\": \"insert or update on table \\\"likes\\\" violates foreign key constraint \\\"likes_blog_id_fkey\\\"\",\n    \"data\": null\n}"
+                }
+              ]
+            },
+            {
+              "name": "update-blog",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"title\": \"the first blog\",\n  \"content\": \"hello world\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseURL}}/v1/blogs/6",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v1",
+                    "blogs",
+                    "6"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "200 - OK",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"the first blog\",\n  \"content\": \"hello world\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/6",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "6"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": null,
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "133"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"85-RS+vmMRVkvtFHw26QgmNr4S8YVs\""
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:15:10 GMT"
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n    \"success\": true,\n    \"data\": {\n        \"id\": 6,\n        \"title\": \"the first blog\",\n        \"content\": \"hello world\",\n        \"user_id\": 6,\n        \"created_at\": \"2026-01-20T04:14:47.816Z\"\n    }\n}"
+                },
+                {
+                  "name": "404 - Not Found",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer {{token}}",
+                        "type": "text",
+                        "disabled": true
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"title\": \"the first blog\",\n  \"content\": \"hello world\"\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseURL}}/v1/blogs/6",
+                      "host": [
+                        "{{baseURL}}"
+                      ],
+                      "path": [
+                        "v1",
+                        "blogs",
+                        "6"
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "",
+                  "header": [
+                    {
+                      "key": "X-Powered-By",
+                      "value": "Express"
+                    },
+                    {
+                      "key": "X-RateLimit-Limit",
+                      "value": "10"
+                    },
+                    {
+                      "key": "X-RateLimit-Remaining",
+                      "value": "9"
+                    },
+                    {
+                      "key": "Date",
+                      "value": "Tue, 20 Jan 2026 04:10:42 GMT"
+                    },
+                    {
+                      "key": "X-RateLimit-Reset",
+                      "value": "1768882303"
+                    },
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json; charset=utf-8"
+                    },
+                    {
+                      "key": "Content-Length",
+                      "value": "56"
+                    },
+                    {
+                      "key": "ETag",
+                      "value": "W/\"38-z7Vt5VLNZiTPF6znw3nswsegULM\""
+                    },
+                    {
+                      "key": "Connection",
+                      "value": "keep-alive"
+                    },
+                    {
+                      "key": "Keep-Alive",
+                      "value": "timeout=5"
+                    }
+                  ],
+                  "cookie": [
+                    {
+                      "expires": "Invalid Date",
+                      "domain": "",
+                      "path": ""
+                    }
+                  ],
+                  "body": "{\n    \"success\": false,\n    \"message\": \"Blog not found\",\n    \"data\": null\n}"
+                }
+              ]
+            }
+          ],
+          "description": "API version 1"
+        },
+        {
+          "name": "v2",
+          "item": [
+            {
+              "name": "create",
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{token}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}",
+                    "type": "text",
+                    "disabled": true
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "title",
+                      "value": "File upload blog",
+                      "type": "default"
+                    },
+                    {
+                      "key": "content",
+                      "value": "this blog has photos",
+                      "type": "default"
+                    },
+                    {
+                      "key": "photos",
+                      "value": [
+                        "C:\\Users\\mmit\\Downloads\\fadhil-abhimantra-U1Fxcq3zisY-unsplash.jpg"
+                      ],
+                      "type": "default"
+                    },
+                    {
+                      "key": "photos",
+                      "value": [
+                        "C:\\Users\\mmit\\Downloads\\pjh-yA4RnvGjIME-unsplash.jpg"
+                      ],
+                      "type": "default"
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{baseURL}}/v2/blogs",
+                  "host": [
+                    "{{baseURL}}"
+                  ],
+                  "path": [
+                    "v2",
+                    "blogs"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ],
+      "description": "blogs CRUD operations"
+    },
+    {
+      "name": "ping",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseURL}}/ping",
+          "host": [
+            "{{baseURL}}"
+          ],
+          "path": [
+            "ping"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseURL",
+      "value": "",
+      "type": "default"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "default"
+    }
+  ]
+}

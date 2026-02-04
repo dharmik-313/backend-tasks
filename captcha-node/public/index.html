@@ -1,0 +1,76 @@
+<html>
+  <head>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  </head>
+  <body>
+    <section class="signup-container">
+      <form class="wrapper" method="POST" id="login-form">
+        <h1 class="signup-title">Sign in to your account</h1>
+        <!--<div class="login-page">
+          Don't have an account? <a href="signup.php">Get started</a>
+        </div>-->
+        <div class="sub-container login-margin">
+          <label for="email">Email address</label>
+          <input
+            type="text"
+            class="email"
+            name="user-email"
+            id="email"
+            placeholder="Enter Email"
+          />
+          <div class="message"></div>
+        </div>
+        <div class="sub-container">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            class="password"
+            name="user-password"
+            id="password"
+            placeholder="Enter Password"
+          />
+          <div class="message"></div>
+        </div>
+        <div class="captcha-wrapper">
+          <div
+            class="g-recaptcha"
+            data-sitekey="6Ldbu1QsAAAAAEKFcy0reEo7rw_lSiS2XRm5sesQ"
+          ></div>
+          <button class="submit-button" id="user-login-submit">Sign in</button>
+        </div>
+      </form>
+
+      <div id="success-alert" class="alert hidden">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="#f87171"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.28 7.22a.75.75 0 00-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 101.06 1.06L10 11.06l1.72 1.72a.75.75 0 101.06-1.06L11.06 10l1.72-1.72a.75.75 0 00-1.06-1.06L10 8.94 8.28 7.22z"
+            clip-rule="evenodd"
+          ></path>
+        </svg>
+        Email address or Password is wrong
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          id="success-alert-close"
+          fill="#f87171"
+        >
+          <path
+            d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z"
+          ></path>
+        </svg>
+      </div>
+    </section>
+
+    <!--<h1>HELLO WORLD</h1>
+    <form method="POST" id="login-form">
+      <button>Submit</button>
+    </form>-->
+    <script src="./scripts.js"></script>
+  </body>
+</html>
